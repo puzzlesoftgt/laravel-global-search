@@ -37,7 +37,7 @@ $env:GS_PHP = "$env:USERPROFILE\.config\herd\bin\php84\php.exe"
 | Browser tests, all engines | `npm run test:browser:all` |
 | Known defects, PHP | `composer test:known-defects` |
 | Known defects, browser | `npm run test:browser:known-defects` |
-| Tests of the browser test helpers | `npm run test:self`. `GS_BROWSER` selects another engine |
+| Tests of the browser test helpers | `npm run test:self`, after `composer update`. `GS_BROWSER` selects another engine. `scripts/lane.php` runs them before each browser check |
 | Tests of the PHP test helpers and of the scripts | Included in `composer test` |
 | PHP syntax | `composer lint:php` |
 | Composer metadata | `composer validate --strict` |

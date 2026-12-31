@@ -10,6 +10,9 @@
  * --snapshot  code to test, made by scripts/matrix.php. The default is the working tree of this moment
  * --keep      keeps the complete copy. Normally only its folder "artifacts" remains
  *
+ * A browser check first runs the tests of the browser test helpers in that engine. They need the dependencies
+ * of the copy.
+ *
  * Livewire 3 is the official baseline: the manifest keeps the published constraint.
  * Livewire 4 is experimental: only the manifest of the copy changes. A good result does not mean support.
  */
@@ -164,17 +167,20 @@ foreach ($checks as $check) {
         $good = $status === 0 && $result['tests'] > 0;
     } else {
         $node = PHP_OS_FAMILY === 'Windows' ? 'node.exe' : 'node';
+        [$helperStatus, $helperOutput] = run([$node, '--test', 'tests/Infrastructure/*.test.js'], $lane, [...$temporary, 'GS_PACKAGE_DIR' => $lane, 'GS_BROWSER' => $check], $log);
+        // No test found must not count as a pass.
+        $helpers = preg_match('/^(?:#|ℹ) pass (\d+)/mu', $helperOutput, $match) === 1 ? (int) $match[1] : 0;
         [$status, $output] = run([$node, 'node_modules/@playwright/test/cli.js', 'test', '--project='.$check], $lane, [
             ...$temporary, 'GS_PACKAGE_DIR' => $lane, 'GS_PHP' => PHP_BINARY, 'GS_ARTIFACTS' => $artifacts.'/'.$check,
             'GS_EXPECT_PHP' => $php, 'GS_EXPECT_LARAVEL' => $laravel, 'GS_EXPECT_LIVEWIRE' => $livewire,
         ], $log);
         $report = is_file($file = $artifacts.'/'.$check.'/browser.json') ? json_decode(file_get_contents($file), true) : null;
         $stats = $report['stats'] ?? [];
-        $result = ['exit' => $status, 'passed' => $stats['expected'] ?? 0, 'failed' => $stats['unexpected'] ?? 0, 'flaky' => $stats['flaky'] ?? 0, 'skipped' => $stats['skipped'] ?? 0];
+        $result = ['exit' => $status, 'passed' => $stats['expected'] ?? 0, 'failed' => $stats['unexpected'] ?? 0, 'flaky' => $stats['flaky'] ?? 0, 'skipped' => $stats['skipped'] ?? 0, 'helpers' => ['exit' => $helperStatus, 'passed' => $helpers]];
         // Written by environment.spec.js: the versions that really answered.
         $seen = preg_match('/^VERSIONS (\{.*\})/m', $output, $match) ? json_decode($match[1], true) : [];
         $summary['versions'] += array_intersect_key($seen, array_flip([$check, 'playwright', 'node']));
-        $good = $status === 0 && $result['passed'] > 0 && $result['skipped'] === 0 && ($seen['php'] ?? null) === PHP_VERSION
+        $good = $helperStatus === 0 && $helpers > 0 && $status === 0 && $result['passed'] > 0 && $result['skipped'] === 0 && ($seen['php'] ?? null) === PHP_VERSION
             && $seen['laravel'] === $versions['laravel/framework'] && $seen['livewire'] === $versions['livewire/livewire'];
     }
 

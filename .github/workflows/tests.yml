@@ -106,7 +106,8 @@ jobs:
   browser:
     name: ${{ matrix.livewire == '3' && 'required' || 'experimental' }} / ${{ matrix.browser }} / PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }} / Livewire ${{ matrix.livewire }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # Installing the system packages of an engine can take most of this time on a slow mirror.
+    timeout-minutes: 45
     continue-on-error: ${{ matrix.livewire != '3' }}
     strategy:
       fail-fast: false
@@ -134,10 +135,7 @@ jobs:
       - run: npm ci
       - run: npm audit
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Test the test helpers
-        run: npm run test:self
-        env:
-          GS_BROWSER: ${{ matrix.browser }}
+      # The lane installs the dependencies, then tests the browser test helpers, then the package.
       - name: Resolve, audit and test
         run: php scripts/lane.php --php=${{ matrix.php }} --laravel=${{ matrix.laravel }} --livewire=${{ matrix.livewire }} --checks=${{ matrix.browser }} --dir="$RUNNER_TEMP/lanes"
       - *php-artifacts

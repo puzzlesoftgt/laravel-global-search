@@ -90,7 +90,9 @@ The results above are from Windows 11. The same code also passed completely on L
 
 ## 3. CI
 
-`.github/workflows/tests.yml` contains all these combinations and starts only by hand. **It has never run on GitHub.**
+`.github/workflows/tests.yml` contains all these combinations and starts only by hand.
+
+**Status on GitHub: no successful run yet.** The first run, on 2026-12-31 (UTC), failed: the PHP, syntax and download jobs passed, but no browser test ran there, because of the setup of those jobs. The setup has been corrected. Results of later runs are on the [Actions page](https://github.com/puzzlesoftgt/laravel-global-search/actions/workflows/tests.yml). The tables above show local runs.
 
 ## 4. Not verified yet
 
