@@ -1,0 +1,33 @@
+# Dependencies
+/vendor/
+/node_modules/
+/composer.lock
+
+# Tests: caches, reports, browser artifacts and temporary applications
+/.phpunit.cache/
+/.phpunit.result.cache
+/build/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Local settings and credentials
+/auth.json
+.env
+.env.*
+
+# Maintainer files that must not be published.
+# Documents are private unless they are listed here.
+/private/
+/docs/*
+!/docs/COMPATIBILITY-MATRIX.md
+!/docs/ROADMAP.md
+!/docs/TESTING.md
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+/.cursor/
+/.claude/
+.DS_Store
+Thumbs.db

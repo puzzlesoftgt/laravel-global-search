@@ -1,0 +1,21 @@
+{
+  "name": "laravel-global-search-tests",
+  "description": "Browser tests of puzzlesoft/laravel-global-search. Not published.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "browsers:install": "playwright install chromium firefox webkit",
+    "test:self": "node --test tests/Infrastructure/known-defect.test.js tests/Infrastructure/errors.test.js tests/Infrastructure/fixture.test.js",
+    "test:browser": "playwright test --project=chromium",
+    "test:browser:all": "playwright test",
+    "test:browser:known-defects": "playwright test --project=chromium --grep @known-defect"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "bootstrap": "5.3.9"
+  }
+}

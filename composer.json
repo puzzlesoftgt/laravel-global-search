@@ -11,14 +11,37 @@
     "command-palette"
   ],
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "illuminate/contracts": "^12.0|^13.0",
     "livewire/livewire": "^3.6"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^10.0 || ^11.0",
+    "phpunit/phpunit": "^12.5.22"
   },
   "autoload": {
     "psr-4": {
       "PuzzleSoft\\GlobalSearch\\": "src/"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "PuzzleSoft\\GlobalSearch\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/phpunit",
+    "test:known-defects": "@php vendor/bin/phpunit --testsuite KnownDefects",
+    "lint:php": "@php scripts/lint.php",
+    "check:public": "@php scripts/check-public-files.php",
+    "check:outgoing": "@php scripts/check-public-files.php --outgoing",
+    "hooks:install": "@php scripts/hooks.php install",
+    "hooks:remove": "@php scripts/hooks.php remove",
+    "check:dist": "@php scripts/verify-dist.php",
+    "matrix": [
+      "Composer\\Config::disableProcessTimeout",
+      "@php scripts/matrix.php"
+    ]
   },
   "extra": {
     "laravel": {

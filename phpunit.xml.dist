@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         beStrictAboutOutputDuringTests="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnSkipped="true"
+         failOnIncomplete="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnSkippedTests="true">
+    <testsuites>
+        <testsuite name="Baseline">
+            <directory>tests/Architecture</directory>
+            <directory>tests/Package</directory>
+            <directory>tests/Component</directory>
+            <directory>tests/Search</directory>
+        </testsuite>
+        <!-- Defects that exist today. A test here fails when its defect disappears. See docs/TESTING.md. -->
+        <testsuite name="KnownDefects">
+            <directory>tests/KnownDefects</directory>
+        </testsuite>
+        <!-- Tests of the test helpers. -->
+        <testsuite name="Infrastructure">
+            <directory>tests/Infrastructure</directory>
+        </testsuite>
+        <!-- Tests of scripts/. They do not depend on Laravel or Livewire, so scripts/lane.php leaves them out. -->
+        <testsuite name="Scripts">
+            <directory>tests/Scripts</directory>
+        </testsuite>
+    </testsuites>
+    <source ignoreIndirectDeprecations="true">
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>

@@ -6,7 +6,7 @@ This package is inspired by [Wire Elements Spotlight](https://github.com/wire-el
 
 ## Requirements
 
-- PHP 8.2 or higher
+- PHP 8.3 or higher
 - Laravel 12 or 13
 - Livewire 3.6 or higher
 - Alpine.js (included with Livewire)
