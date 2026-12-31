@@ -92,7 +92,7 @@ The results above are from Windows 11. The same code also passed completely on L
 
 `.github/workflows/tests.yml` contains all these combinations and starts only by hand.
 
-**Status on GitHub: no successful run yet.** The first run, on 2026-12-31 (UTC), failed: the PHP, syntax and download jobs passed, but no browser test ran there, because of the setup of those jobs. The setup has been corrected. Results of later runs are on the [Actions page](https://github.com/puzzlesoftgt/laravel-global-search/actions/workflows/tests.yml). The tables above show local runs.
+**Status on GitHub: passed.** All 49 jobs passed on 2026-12-31 (commit `5c25abd`), on Ubuntu with PHP 8.3.38, 8.4.29, 8.5.14 and 8.6.1. [Run](https://github.com/puzzlesoftgt/laravel-global-search/actions/runs/52981033851). Livewire 4 and PHP 8.6 remain experimental. The tables above show local runs.
 
 ## 4. Not verified yet
 
